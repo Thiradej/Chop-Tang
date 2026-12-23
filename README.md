@@ -80,7 +80,7 @@ chop-tang/
 └── render.yaml               Render deployment config
 ```
 
-> Frontend was moved into its own `client/` folder (previously lived at the repo root) so each side of the app could have its own ESLint config.
+> Frontend was moved into its own `client/` folder (previously lived at the repo root) so the repo shows the frontend and backend side by side, each with its own dependencies and lint config.
 
 ## Database Schema
 
@@ -153,7 +153,7 @@ Environment variables set on Render: `DATABASE_URL`, `JWT_SECRET`, `ALLOW_REGIST
 
 ## Known Limitations
 
-- No automated tests yet (in progress)
+- No automated tests yet
 - No password reset flow (would need an email sending service)
 - Editing trades is limited to setup/note; the entry itself can only be added or deleted
 
