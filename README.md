@@ -2,7 +2,7 @@
 
 A personal finance web app that combines two things in one place: a **trading journal** (log trades, track P&L and stats) and an **expense & budget tracker** (log daily spending, set monthly budgets per category). Works on desktop and mobile, and can be installed as a PWA on a phone's home screen.
 
-~3,300 lines of TypeScript · 65 commits · 30 merged PRs, built solo feature-by-feature through a branch + PR workflow.
+~3,350 lines of TypeScript (frontend ~2,870, backend ~440) · 68 commits · 31 merged PRs, built solo feature-by-feature through a branch + PR workflow.
 
 Live app: https://chop-tang.vercel.app
 API: https://chop-tang-api.onrender.com
@@ -39,11 +39,12 @@ Repo: https://github.com/Thiradej/Chop-Tang
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7, Recharts, Axios |
+| Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS 4, React Router 7, Recharts, Axios |
 | PWA | vite-plugin-pwa (installable, offline font caching) |
 | Backend | Node.js, Express 5, Zod (request validation) |
 | Database | PostgreSQL via Prisma 7 ORM |
 | Auth | bcrypt (password hashing) + JWT stored in an httpOnly cookie (`ct_session`) |
+| Lint | ESLint 10, separate config per side (client / server) |
 | Fonts | Inter + IBM Plex Sans Thai |
 
 ## Architecture
@@ -70,7 +71,7 @@ chop-tang/
 │   ├── src/store/            DataProvider — holds trades/expenses/budgets for the whole app
 │   ├── src/auth/             AuthProvider, ProtectedLayout (guards pages that require login)
 │   ├── src/index.css         Theme (navy)
-│   └── vercel.json           Vercel deployment config + /api proxy
+│   └── vercel.json           Vercel config + /api proxy
 ├── server/                   # Backend (Express + Prisma)
 │   ├── src/index.ts          Express setup, CORS, error handling
 │   ├── src/auth.ts           Sessions, password hashing
@@ -78,6 +79,8 @@ chop-tang/
 │   └── prisma/               schema + migrations
 └── render.yaml               Render deployment config
 ```
+
+> Frontend was moved into its own `client/` folder (previously lived at the repo root) so each side of the app could have its own ESLint config.
 
 ## Database Schema
 
@@ -138,11 +141,11 @@ Other useful commands:
 
 ## Deployment
 
-| Part | Where |
-|---|---|
-| Frontend | Vercel (Root Directory `client`) — auto-deploys on every merge to `main` |
-| Backend | Render (Root Directory `server`, free tier, Singapore region) |
-| Database | Neon (PostgreSQL) |
+| Part | Where | Root Directory |
+|---|---|---|
+| Frontend | Vercel — auto-deploys on every merge to `main` | `client` |
+| Backend | Render (free tier, Singapore region) | `server` |
+| Database | Neon (PostgreSQL) | — |
 
 Environment variables set on Render: `DATABASE_URL`, `JWT_SECRET`, `ALLOW_REGISTRATION=false`, `NODE_ENV=production`.
 
@@ -150,7 +153,7 @@ Environment variables set on Render: `DATABASE_URL`, `JWT_SECRET`, `ALLOW_REGIST
 
 ## Known Limitations
 
-- No automated tests yet
+- No automated tests yet (in progress)
 - No password reset flow (would need an email sending service)
 - Editing trades is limited to setup/note; the entry itself can only be added or deleted
 
