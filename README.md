@@ -44,6 +44,7 @@ Repo: https://github.com/Thiradej/Chop-Tang
 | Backend | Node.js, Express 5, Zod (request validation) |
 | Database | PostgreSQL via Prisma 7 ORM |
 | Auth | bcrypt (password hashing) + JWT stored in an httpOnly cookie (`ct_session`) |
+| Tests | Vitest + Supertest, run on every PR by GitHub Actions |
 | Lint | ESLint 10, separate config per side (client / server) |
 | Fonts | Inter + IBM Plex Sans Thai |
 
@@ -73,9 +74,11 @@ chop-tang/
 │   ├── src/index.css         Theme (navy)
 │   └── vercel.json           Vercel config + /api proxy
 ├── server/                   # Backend (Express + Prisma)
-│   ├── src/index.ts          Express setup, CORS, error handling
+│   ├── src/app.ts            Express setup, CORS, error handling
+│   ├── src/index.ts          Starts the server
 │   ├── src/auth.ts           Sessions, password hashing
 │   ├── src/routes/           auth, trades, expenses, budgets
+│   ├── tests/                API and stats tests
 │   └── prisma/               schema + migrations
 └── render.yaml               Render deployment config
 ```
@@ -134,6 +137,14 @@ npm run db:migrate
 npm run dev
 ```
 
+```bash
+# Backend tests — use a separate database, which is wiped on every run
+cd server
+cp .env.test.example .env.test   # set your Postgres username
+npm run test:db                  # create the test database and tables
+npm test
+```
+
 Other useful commands:
 - `cd client && npm run build`, `npm run lint` — build and lint the frontend
 - `cd server && npm run typecheck`, `npm run lint` — type-check and lint the backend
@@ -153,7 +164,7 @@ Environment variables set on Render: `DATABASE_URL`, `JWT_SECRET`, `ALLOW_REGIST
 
 ## Known Limitations
 
-- No automated tests yet
+- Automated tests cover the main API flows and core stats only; the UI has none
 - No password reset flow (would need an email sending service)
 - Editing trades is limited to setup/note; the entry itself can only be added or deleted
 
